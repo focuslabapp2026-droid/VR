@@ -1,0 +1,32 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:#fff;font-family:system-ui,-apple-system,sans-serif;overflow:hidden;touch-action:none}
+#stage{position:fixed;inset:0;display:flex;direction:ltr;gap:2px;background:#000}
+.eye{position:relative;flex:1;overflow:hidden;background:#0a0c12;--sx:0px}
+.eye video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body.vr .eye::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 62%,#000c 100%);z-index:8}
+body:not(.vr) .eye:nth-child(2){display:none}
+.layer{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.win{position:absolute;border-radius:26px;background:rgba(40,44,58,.5);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid #fff4;box-shadow:0 12px 40px #0009,inset 0 1px 0 #fff3;display:flex;flex-direction:column;overflow:hidden}
+.grab{height:24px;flex:none;display:flex;align-items:center;justify-content:center;cursor:grab}
+.grab::before{content:"";width:60px;height:5px;border-radius:3px;background:#fffb}
+.win iframe{flex:1;border:0;width:calc(100% - 12px);margin:0 6px 6px;border-radius:18px;background:#000}
+.eye:nth-child(2) .win,.eye:nth-child(2) .dock{pointer-events:none}
+.rs{position:absolute;right:0;bottom:0;width:34px;height:34px;background:linear-gradient(135deg,transparent 60%,#fffd 60%)}
+.dock{position:absolute;left:calc(50% + var(--sx));bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:34px;background:#1c1f2acc;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #fff3;z-index:5}
+.dock button{all:unset;display:flex;align-items:center;justify-content:center;min-width:36px;height:36px;border-radius:12px;background:#ffffff22;font-size:14px;padding:0 8px}
+.dock button.ic{width:46px;height:46px;padding:0;background:none}.dock svg{width:46px;height:46px}
+.sep{width:1px;height:30px;background:#fff4}
+body:not(.vr) [data-act=vr]{display:none}
+.cur{position:absolute;width:24px;height:24px;margin:-12px;border-radius:50%;border:3px solid #7df;pointer-events:none;z-index:9;display:none}
+.cur.p{background:#7dfb;transform:scale(.7)}
+#panel{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;gap:6px;padding:8px;background:#000a;direction:rtl}
+body.vr #panel{display:none}
+#panel input{flex:1;min-width:0;padding:8px 10px;border-radius:12px;border:0;background:#fff2;color:#fff;direction:ltr}
+#panel button,#start button{all:unset;padding:9px 14px;border-radius:12px;background:#3478f6;font-size:14px;text-align:center}
+#start{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 30%,#1b2440,#07080d);display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;padding:20px;text-align:center}
+#start h1{margin:0;font-size:30px}#start p{margin:0;opacity:.78;max-width:460px;line-height:1.7;font-size:14px}
+#start .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#rot{position:fixed;inset:0;z-index:40;background:#000;display:none;align-items:center;justify-content:center;font-size:20px;text-align:center;padding:30px}
+@media (orientation:portrait){body.run #rot{display:flex}}
+#st{position:fixed;top:56px;left:0;right:0;text-align:center;font-size:12px;z-index:15;pointer-events:none;text-shadow:0 1px 4px #000;padding:0 10px}
+body.vr #st{top:auto;bottom:70px}
